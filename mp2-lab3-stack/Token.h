@@ -7,6 +7,11 @@ enum TokenType {
 	number,
 	operation,
 	opBr,
+	Sin,
+	Cos,
+	e,
+	Ln,
+	variable,
 	clBr
 };
 

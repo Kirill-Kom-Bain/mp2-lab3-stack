@@ -1,22 +1,59 @@
 #include "stack.h"
-#include"Calculator.h"
-#include"Token.h"
-#include"Cont.h"
+#include "Calculator.h"
+#include "Token.h"
+#include "Cont.h"
 #include <locale.h>
-#include<iostream>
+#include <iostream>
+#include <cmath>
+#include <string>
+#include <limits>
+
+double ask_var_value(const std::string& name) {
+	double val = 0.0;
+	std::cout << "Введите значение " << name << ": ";
+
+	while (!(std::cin >> val)) {
+		std::cin.clear();
+		std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+		std::cout << "Неверно, введите число заново: ";
+	}
+
+	std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+	return val;
+}
 
 int main() {
 	setlocale(LC_ALL, "rus");
-	std::setlocale(LC_NUMERIC, "C");//читать . как начало дробной части у числа при русской локализации
-	
-	Calculator a("3.5+4.2*(2-1)");
-	
-	a.infix_to_cont();
-	std::cout << a.get_inf_cont()<<"\n";
-	std::cout << a.get_inf_cont().cont_to_string() << "\n";
+	std::setlocale(LC_NUMERIC, "C");
 
-	a.infix_cont_to_postfix_cont();
-	std::cout << a.get_post_cont() << "\n";
-	std::cout << a.get_post_cont().cont_to_string() << "\n";
+	std::string expr;
+	std::string cmd;
 
+	while (true) {
+		std::cout << "\nВведите выражение: ";
+		if (!std::getline(std::cin, expr)) {
+			break;
+		}
+
+		if (expr.empty()) {
+			continue;
+		}
+
+		try {
+			Calculator c(expr);
+			c.infix_to_cont();
+			double res = c.Calc(ask_var_value);
+			std::cout << "Результат: " << res << "\n";
+		}
+		catch (const char* err) {
+			std::cout << "Ошибка: " << err << "\n";
+		}
+
+		std::cout << "Введите \"exit\" для выхода или любой другой символ для продолжения: ";
+		if (!std::getline(std::cin, cmd) || cmd == "exit") {
+			break;
+		}
+	}
+
+	return 0;
 }
